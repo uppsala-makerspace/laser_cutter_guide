@@ -1,0 +1,12 @@
+{#- Page shown when a page cannot be found -#}
+{% extends "main.html" %}
+
+{% block content %}
+  <h1>404 – Page not found</h1>
+  <p>The page you are looking for does not exist (anymore).</p>
+  <p>
+    Go to the <a href="{{ config.site_url }}">home page</a>,
+    or look at the source code of this website on GitHub:
+    <a href="https://github.com/uppsala-makerspace/laser_cutter_guide">https://github.com/uppsala-makerspace/laser_cutter_guide</a>
+  </p>
+{% endblock %}

@@ -1,0 +1,134 @@
+# Zensical configuration for 'Laser cutter manual'
+# See https://zensical.org/docs/setup/basics/
+#
+# Build the website:
+#
+#   pip install -r requirements.txt
+#   zensical build
+#
+# Preview the website locally:
+#
+#   zensical serve
+
+[project]
+site_name = "Laser cutter manual"
+site_url = "https://uppsala-makerspace.github.io/laser_cutter_guide/"
+repo_url = "https://github.com/uppsala-makerspace/laser_cutter_guide"
+repo_name = "uppsala-makerspace/laser_cutter_guide"
+edit_uri = "blob/main/docs/"
+docs_dir = "docs"
+site_dir = "site"
+
+nav = [
+  { "Home" = "index.md" },
+  { "Procedure" = [
+      { "Overview" = "steps/README.md" },
+      { "Safety warning" = "misc/safety_warning/README.md" },
+      { "Start ventilation" = "steps/start_ventilation.md" },
+      { "Power on the laser cutter" = "steps/power_on_laser_cutter.md" },
+      { "Start computer" = "steps/start_computer.md" },
+      { "Start LightBurn" = "steps/start_lightburn.md" },
+      { "Setup laser in LightBurn" = "steps/setup_laser_in_lightburn.md" },
+      { "Get material" = "steps/get_material.md" },
+      { "Position material" = "steps/position_material.md" },
+      { "Setup laser physically" = "steps/setup_laser_physically.md" },
+      { "Load or create an image" = "load_image.md" },
+      { "Setup LightBurn" = "steps/setup_lightburn.md" },
+      { "Close enclosure" = "steps/close_enclosure.md" },
+      { "Start laser" = "steps/start_laser.md" },
+      { "Turn off laser" = "steps/turn_off_laser.md" },
+      { "Turn off computer" = "steps/turn_off_computer.md" },
+      { "Turn off ventilation" = "steps/turn_off_ventilation.md" },
+  ] },
+  { "Lessons" = [
+      { "Overview" = "lessons/README.md" },
+      { "1. Turn everything on and off" = "lessons/1_turn_everything_on_and_off.md" },
+      { "2. Be a good controller" = "lessons/2_be_a_good_controller.md" },
+      { "3. Prepare for cutting" = "lessons/3_prepare_cutting.md" },
+      { "4. Extinguish fire as a controller" = "lessons/4_extinguish_fire_as_controller.md" },
+      { "5. Your first cut as a controller" = "lessons/5_your_first_cut_as_controller.md" },
+      { "6. Be a good operator" = "lessons/6_be_a_good_operator.md" },
+      { "7. Extinguish fire as an operator" = "lessons/7_extinguish_fire_as_operator.md" },
+      { "8. Your first cut as an operator" = "lessons/8_your_first_cut_as_operator.md" },
+      { "9. Certication" = "lessons/9_certification.md" },
+  ] },
+  { "Misc" = [
+      { "Certified operators" = "certified_operators.md" },
+      { "Code of conduct" = "CODE_OF_CONDUCT.md" },
+      { "Contributing" = "CONTRIBUTING.md" },
+      { "Contributors" = "contributors.md" },
+      { "Foreword" = "misc/foreword/README.md" },
+      { "Frequently asked questions" = "faq.md" },
+      { "Gallery" = "gallery/README.md" },
+      { "Lesson card" = "lesson_card/README.md" },
+      { "License" = "LICENSE.md" },
+      { "PDFs" = "pdfs/README.md" },
+      { "Role of the adult supervisor" = "role_of_adult.md" },
+      { "Safety warning" = "misc/safety_warning/README.md" },
+      { "Scripts" = "scripts/README.md" },
+      { "Troubleshooting" = "troubleshooting/README.md" },
+  ] },
+]
+
+[project.theme]
+# Overrides of the theme, e.g. the 404 page
+custom_dir = "overrides"
+language = "en"
+logo = "logo/2024_logo_Simple_White_thumbnail.png"
+favicon = "logo/2024_logo_Simple_White_thumbnail.png"
+font.text = "Lato"
+font.code = "JetBrains Mono"
+features = [
+  "toc.integrate",
+  "navigation.tabs",
+  "navigation.tabs.sticky",
+  "navigation.sections",
+  "navigation.path",
+  "navigation.footer",
+  "navigation.expand",
+  "navigation.top",
+  "search.share",
+  "search.suggest",
+  "search.highlight",
+  "content.code.annotate",
+  "content.code.copy",
+  "content.tabs.link",
+  "content.action.edit",
+  "content.action.view",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "black"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "black"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to light mode"
+
+[project.markdown_extensions]
+toc.toc_depth = 2
+toc.permalink = true
+toc.permalink_title = "Anchor link to this section"
+admonition = {}
+tables = {}
+attr_list = {}
+footnotes = {}
+md_in_html = {}
+pymdownx.details = {}
+pymdownx.tabbed.alternate_style = true
+pymdownx.highlight.anchor_linenums = true
+pymdownx.inlinehilite = {}
+pymdownx.snippets = {}
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+pymdownx.keys = {}
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+pymdownx.tasklist.custom_checkbox = true
