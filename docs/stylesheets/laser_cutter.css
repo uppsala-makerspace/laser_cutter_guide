@@ -1,0 +1,357 @@
+/*
+ * Laser cutter theme
+ *
+ * Inspired by the laser cutter itself:
+ *
+ * - the OSB (oriented strand board) enclosure -> header and tabs
+ * - the red acrylic window                    -> accent colour
+ * - the laser beam                            -> glowing line below the header
+ * - the cut path that the laser follows       -> dashed heading underlines
+ * - the stainless steel rails                 -> image frames
+ * - the black rubber diamond bed mat          -> footer
+ * - the laser warning signs                   -> striped warning boxes
+ */
+
+:root {
+  --laser-red: #e8321f;
+  --laser-glow: rgba(255, 70, 40, 0.65);
+  --acrylic-red: #a3200f;
+  --acrylic-red-dark: #7a1708;
+  --osb-brown: #5a3a12;
+  --scorch: #3b2410;
+  --steel: #b9bec4;
+  --steel-dark: #7d848c;
+  --hazard-yellow: #f5c400;
+}
+
+/* Colours used by the theme */
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: var(--acrylic-red);
+  --md-primary-fg-color--light: var(--laser-red);
+  --md-primary-fg-color--dark: var(--acrylic-red-dark);
+  --md-accent-fg-color: var(--laser-red);
+  --md-accent-fg-color--transparent: rgba(232, 50, 31, 0.1);
+  --md-accent-bg-color: #fff;
+  --md-typeset-a-color: var(--acrylic-red);
+}
+
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #ff6a50;
+  --md-primary-fg-color--light: #ff8a75;
+  --md-primary-fg-color--dark: var(--laser-red);
+  --md-accent-fg-color: #ff8a75;
+  --md-accent-fg-color--transparent: rgba(255, 106, 80, 0.12);
+  --md-accent-bg-color: #fff;
+  --md-typeset-a-color: #ff7a62;
+  /* Dark mode: like looking through smoked red acrylic */
+  --md-default-bg-color: #1b1312;
+}
+
+/* ---------- Header and tabs: the OSB enclosure ---------- */
+
+.md-header,
+.md-tabs {
+  background-color: #d4b072;
+  background-image: url("images/osb.svg");
+  background-size: 240px 240px;
+  color: var(--scorch);
+}
+
+.md-header {
+  /* The laser beam below the header */
+  box-shadow: none;
+  position: sticky;
+}
+
+.md-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 3px;
+  background: var(--laser-red);
+  box-shadow: 0 0 6px 1px var(--laser-glow), 0 0 14px 2px rgba(255, 70, 40, 0.3);
+  pointer-events: none;
+}
+
+/* The laser head that travels along the beam */
+.md-header::before {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #fff6e0;
+  box-shadow: 0 0 6px 3px var(--laser-glow), 0 0 16px 6px rgba(255, 90, 40, 0.45);
+  animation: laser-head-travels 9s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes laser-head-travels {
+  from { left: 0; }
+  to   { left: calc(100% - 9px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md-header::before {
+    animation: none;
+    display: none;
+  }
+}
+
+.md-header__title,
+.md-header__button,
+.md-header .md-source,
+.md-tabs__link {
+  color: var(--scorch);
+}
+
+.md-header__topic:first-child {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* The logo is white, so it gets a dark, burnt background, like an engraving */
+.md-header__button.md-logo img {
+  background: var(--scorch);
+  border-radius: 4px;
+  padding: 2px;
+}
+
+.md-tabs__link {
+  opacity: 0.85;
+  font-weight: 600;
+}
+
+.md-tabs__link--active,
+.md-tabs__link:hover,
+.md-tabs__link:focus {
+  color: var(--acrylic-red-dark);
+  opacity: 1;
+}
+
+.md-tabs__item--active .md-tabs__link {
+  text-decoration: underline;
+  text-decoration-color: var(--laser-red);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* Search box: a piece of red acrylic */
+.md-search__form {
+  background-color: rgba(163, 32, 15, 0.18);
+}
+
+.md-search__form:hover {
+  background-color: rgba(163, 32, 15, 0.28);
+}
+
+.md-search__input,
+.md-search__input::placeholder,
+.md-search__icon {
+  color: var(--scorch);
+}
+
+/* ---------- Headings: cut paths ---------- */
+
+.md-typeset h1 {
+  font-weight: 700;
+  color: var(--md-default-fg-color);
+  padding-bottom: 0.35em;
+  /* A dashed cut line, like the preview of a laser path */
+  background-image: linear-gradient(to right, var(--laser-red) 60%, transparent 60%);
+  background-size: 14px 2px;
+  background-repeat: repeat-x;
+  background-position: bottom left;
+}
+
+.md-typeset h2 {
+  position: relative;
+  padding-left: 1.1em;
+}
+
+/* Crosshair, like the laser position marker in LightBurn */
+.md-typeset h2::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 0.65em;
+  height: 0.65em;
+  transform: translateY(-50%);
+  border: 2px solid var(--laser-red);
+  border-radius: 50%;
+  background:
+    linear-gradient(var(--laser-red), var(--laser-red)) center / 2px 100% no-repeat,
+    linear-gradient(var(--laser-red), var(--laser-red)) center / 100% 2px no-repeat;
+}
+
+/* The anchor links should not get the crosshair or dashes */
+.md-typeset .headerlink {
+  color: var(--md-default-fg-color--lighter);
+}
+
+/* ---------- Images: framed in stainless steel ---------- */
+
+.md-typeset img:not(.twemoji):not([src*="badge"]):not([src*="zenodo"]):not([src*="shields.io"]):not([src*="warning_laser"]) {
+  border: 3px solid var(--steel);
+  border-radius: 3px;
+  box-shadow:
+    inset 0 0 0 1px var(--steel-dark),
+    0 1px 0 1px var(--steel-dark),
+    0 3px 8px rgba(0, 0, 0, 0.18);
+}
+
+/* Quotes are used as image captions here */
+.md-typeset blockquote {
+  border-left: 0.2rem solid var(--acrylic-red);
+  color: var(--md-default-fg-color--light);
+  font-style: italic;
+}
+
+/* ---------- Tables: the procedure checklists ---------- */
+
+.md-typeset table:not([class]) th {
+  background-color: var(--scorch);
+  color: #f3e3c3;
+}
+
+.md-typeset table:not([class]) tr:hover {
+  background-color: rgba(232, 50, 31, 0.06);
+  box-shadow: inset 3px 0 0 var(--laser-red);
+}
+
+/* ---------- Admonitions ---------- */
+
+/* Warnings and dangers look like a laser warning sign */
+.md-typeset .admonition:is(.warning, .danger, .caution, .attention, .error),
+.md-typeset details:is(.warning, .danger, .caution, .attention, .error) {
+  border-color: var(--hazard-yellow);
+  border-top: 0;
+  position: relative;
+  padding-top: 8px;
+}
+
+.md-typeset .admonition:is(.warning, .danger, .caution, .attention, .error)::before,
+.md-typeset details:is(.warning, .danger, .caution, .attention, .error)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--hazard-yellow) 0 10px,
+    #111 10px 20px
+  );
+}
+
+/* Info boxes: a red acrylic window */
+.md-typeset .admonition.info,
+.md-typeset details.info {
+  background-color: rgba(163, 32, 15, 0.07);
+  border-left: 4px solid var(--acrylic-red);
+}
+
+.md-typeset .info > .admonition-title::before,
+.md-typeset .info > summary::before {
+  background-color: var(--acrylic-red);
+}
+
+.md-typeset .info > .admonition-title::after,
+.md-typeset .info > summary::after {
+  color: var(--acrylic-red);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .admonition.info,
+[data-md-color-scheme="slate"] .md-typeset details.info {
+  background-color: rgba(255, 90, 60, 0.08);
+}
+
+/* ---------- Navigation ---------- */
+
+.md-nav__item .md-nav__link--active {
+  font-weight: 700;
+}
+
+/* ---------- Footer: the rubber bed mat ---------- */
+
+.md-footer,
+.md-footer-meta {
+  background-color: #232323;
+  background-image: url("images/bed_mat.svg");
+  background-size: 28px 28px;
+}
+
+.md-footer,
+.md-footer-meta,
+.md-footer__link,
+.md-footer__title,
+.md-footer__direction,
+.md-footer-meta a,
+.md-footer-meta.md-typeset a,
+.md-copyright a,
+.md-copyright,
+.md-social__link {
+  color: #f3e3c3;
+}
+
+.md-footer-meta.md-typeset a:hover,
+.md-copyright a:hover,
+.md-footer-meta a:hover,
+.md-footer__link:hover {
+  color: #ff8a75;
+}
+
+.md-footer {
+  border-top: 3px solid var(--laser-red);
+  box-shadow: 0 -2px 10px var(--laser-glow);
+}
+
+.md-footer-meta {
+  background-color: rgba(20, 20, 20, 0.85);
+  background-blend-mode: multiply;
+}
+
+/* Back-to-top button: a glowing laser dot */
+.md-top {
+  background-color: var(--acrylic-red);
+  color: #fff;
+  box-shadow: 0 0 10px var(--laser-glow);
+}
+
+.md-top:hover {
+  background-color: var(--laser-red);
+}
+
+/* ---------- Dark mode tweaks ---------- */
+
+[data-md-color-scheme="slate"] .md-typeset table:not([class]) th {
+  background-color: #3a1611;
+}
+
+[data-md-color-scheme="slate"] .md-header,
+[data-md-color-scheme="slate"] .md-tabs {
+  /* Darker wood at night, with light text */
+  background-color: #5e4421;
+  background-blend-mode: multiply;
+  color: #f3e3c3;
+}
+
+[data-md-color-scheme="slate"] :is(.md-header__title, .md-header__button, .md-header .md-source, .md-tabs__link, .md-search__input, .md-search__icon) {
+  color: #f3e3c3;
+}
+
+[data-md-color-scheme="slate"] .md-search__input::placeholder {
+  color: #e6d2ad;
+}
+
+[data-md-color-scheme="slate"] .md-tabs__link--active,
+[data-md-color-scheme="slate"] .md-tabs__link:hover {
+  color: #ffb3a3;
+}

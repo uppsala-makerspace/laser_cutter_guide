@@ -17,6 +17,8 @@ repo_url = "https://github.com/uppsala-makerspace/laser_cutter_guide"
 repo_name = "uppsala-makerspace/laser_cutter_guide"
 edit_uri = "blob/main/docs/"
 docs_dir = "docs"
+# Laser cutter theme: OSB header, laser beam, red acrylic accents, bed mat footer
+extra_css = ["stylesheets/laser_cutter.css"]
 site_dir = "site"
 
 nav = [
@@ -100,14 +102,16 @@ features = [
 [[project.theme.palette]]
 media = "(prefers-color-scheme: light)"
 scheme = "default"
-primary = "black"
+primary = "custom"
+accent = "custom"
 toggle.icon = "lucide/sun"
 toggle.name = "Switch to dark mode"
 
 [[project.theme.palette]]
 media = "(prefers-color-scheme: dark)"
 scheme = "slate"
-primary = "black"
+primary = "custom"
+accent = "custom"
 toggle.icon = "lucide/moon"
 toggle.name = "Switch to light mode"
 
