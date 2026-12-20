@@ -61,7 +61,7 @@ jobs:
       - name: Install R packages
         if: steps.find_books.outputs.book_names != ''
         run: |
-          install.packages(c("remotes", "testthat"))
+          install.packages("remotes")
           remotes::install_github("richelbilderbeek/mkdocs2md")
         shell: Rscript {0}
 
